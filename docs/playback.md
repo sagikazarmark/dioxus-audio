@@ -15,21 +15,29 @@ use dioxus_audio::components::AudioPlayer;
 use dioxus_audio::playback::PlaybackSource;
 
 #[component]
-fn Player(clip: RecordedAudio) -> Element {
+fn Player(clip: ReadSignal<RecordedAudio>) -> Element {
     let mut source = use_signal(|| None::<PlaybackSource>);
+
+    use_effect(move || {
+        // Subscribe to clip changes without copying the recording.
+        let _ = clip.read();
+        source.set(None);
+    });
 
     rsx! {
         AudioPlayer {
             source,
-            duration_secs: clip.duration.as_secs_f64(),
+            duration_secs: clip.read().duration.as_secs_f64(),
             on_request_audio: move |_| {
-                source.set(Some(clip.audio.clone().into()));
+                source.set(Some(clip.read().audio.clone().into()));
             },
         }
     }
 }
 ```
 
+Replacing `clip` clears the old source. The next press of Play supplies the
+new recording, even when both recordings have the same duration.
 The player creates and revokes browser object URLs for `AudioData` as its
 source changes. Changing the playback rate does not reload the source or
 reset its position.

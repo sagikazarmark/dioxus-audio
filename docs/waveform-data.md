@@ -61,6 +61,11 @@ following until `resume_follow` is called. The composed component provides
 native pan, zoom, reset, resume-follow, and optional fixed-span overview controls
 with visible source-time text.
 
+`use_waveform_viewport` takes its duration at mount. The one-item `for` loop
+lets Dioxus 0.7 compare keys even though only one episode is visible. Key the
+child that owns the hook by the exact duration so a change remounts it before
+`NavigableWaveform` checks that the durations match.
+
 ```rust
 use std::time::Duration;
 
@@ -71,6 +76,16 @@ use dioxus_audio::waveform::{WaveformData, use_waveform_viewport};
 
 #[component]
 fn Episode(data: WaveformData, player: AudioPlayerController) -> Element {
+    let duration_ns = data.duration().as_nanos();
+    rsx! {
+        for data in [data] {
+            EpisodeViewport { key: "{duration_ns}", data, player }
+        }
+    }
+}
+
+#[component]
+fn EpisodeViewport(data: WaveformData, player: AudioPlayerController) -> Element {
     let viewport = use_waveform_viewport(
         data.duration(),
         Some(Duration::from_secs(60)..Duration::from_secs(120)),

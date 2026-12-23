@@ -37,8 +37,8 @@ Create a web app:
 rustup target add wasm32-unknown-unknown
 cargo new --bin voice-notes
 cd voice-notes
-cargo add dioxus@0.7 --features web
-cargo add dioxus-audio@0.3
+cargo add dioxus --features web
+cargo add dioxus-audio
 ```
 
 Replace `src/main.rs` with this recorder:
@@ -122,7 +122,7 @@ prompts, device labels, available MIME types, and background capture.
 
 ## Compatibility
 
-This checkout and quick start target `dioxus-audio` 0.3 and Dioxus 0.7.
+This checkout targets Dioxus 0.7.
 
 ## Styles
 

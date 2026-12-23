@@ -4,48 +4,59 @@ use dioxus::prelude::*;
 use dioxus_audio::components::AudioStyles;
 
 use crate::components::{DemoFooter, DemoHeader, Sidebar, SidebarNavLink, SidebarNavSection};
-use crate::pages::{
-    analysis::Analysis,
-    decoding::Decoding,
-    devices::Devices,
-    home::Home,
-    not_found::NotFound,
-    playback::{GraphPlayback, Playback, PlaybackSource},
-    recorder::Recorder,
-    styles::Styles,
-    visualizers::Visualizers,
-    waveforms::Waveforms,
-};
+pub use routes::Route;
 
 const STYLE: Asset = asset!("/build/style.css");
 
-#[derive(Routable, Clone, PartialEq, Debug)]
-pub enum Route {
-    #[layout(DemoLayout)]
-    #[route("/")]
-    Home {},
-    #[route("/recorder")]
-    Recorder {},
-    #[route("/playback")]
-    Playback {},
-    #[route("/playback-source")]
-    PlaybackSource {},
-    #[route("/graph-playback")]
-    GraphPlayback {},
-    #[route("/devices")]
-    Devices {},
-    #[route("/visualizers")]
-    Visualizers {},
-    #[route("/waveforms")]
-    Waveforms {},
-    #[route("/analysis")]
-    Analysis {},
-    #[route("/decoding")]
-    Decoding {},
-    #[route("/styles")]
-    Styles {},
-    #[route("/:..segments")]
-    NotFound { segments: Vec<String> },
+#[allow(
+    unreachable_code,
+    reason = "Dioxus 0.7.9's Routable derive emits an unreachable call for this route set"
+)]
+mod routes {
+    use dioxus::prelude::*;
+
+    use super::DemoLayout;
+    use crate::pages::{
+        analysis::Analysis,
+        decoding::Decoding,
+        devices::Devices,
+        home::Home,
+        not_found::NotFound,
+        playback::{GraphPlayback, Playback, PlaybackSource},
+        recorder::Recorder,
+        styles::Styles,
+        visualizers::Visualizers,
+        waveforms::Waveforms,
+    };
+
+    #[derive(Routable, Clone, PartialEq, Debug)]
+    pub enum Route {
+        #[layout(DemoLayout)]
+        #[route("/")]
+        Home {},
+        #[route("/recorder")]
+        Recorder {},
+        #[route("/playback")]
+        Playback {},
+        #[route("/playback-source")]
+        PlaybackSource {},
+        #[route("/graph-playback")]
+        GraphPlayback {},
+        #[route("/devices")]
+        Devices {},
+        #[route("/visualizers")]
+        Visualizers {},
+        #[route("/waveforms")]
+        Waveforms {},
+        #[route("/analysis")]
+        Analysis {},
+        #[route("/decoding")]
+        Decoding {},
+        #[route("/styles")]
+        Styles {},
+        #[route("/:..segments")]
+        NotFound { segments: Vec<String> },
+    }
 }
 
 #[component]

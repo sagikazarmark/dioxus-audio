@@ -3,7 +3,6 @@ use std::rc::{Rc, Weak};
 use std::time::Duration;
 
 use dioxus::core::{Runtime as DioxusRuntime, ScopeId};
-use dioxus::prelude::*;
 use gloo_timers::future::TimeoutFuture;
 use js_sys::Uint8Array;
 use wasm_bindgen::JsCast;

@@ -9,11 +9,6 @@ repository = "https://github.com/sagikazarmark/dioxus-audio"
 keywords = ["dioxus", "audio", "microphone", "waveform"]
 categories = ["multimedia::audio", "gui", "wasm"]
 
-[package.metadata.release]
-allow-branch = ["main"]
-pre-release-commit-message = "chore: release v{{version}}"
-tag-name = "v{{version}}"
-
 [dependencies]
 dioxus = { version = "0.7", default-features = false, features = ["lib"] }
 dioxus-icons = "0.1"
@@ -69,3 +64,21 @@ web-sys = { version = "0.3", features = [
 [dev-dependencies]
 dioxus-ssr = "0.7"
 wasm-bindgen-test = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lints.rustdoc]
+broken_intra_doc_links = "deny"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+
+[package.metadata.release]
+allow-branch = ["main"]
+pre-release-commit-message = "chore: release v{{version}}"
+tag-message = "Release {{version}}"
+tag-name = "v{{version}}"

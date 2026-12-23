@@ -1,38 +1,40 @@
 # dioxus-audio
 
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-audio/ci.yaml?style=flat-square)](https://github.com/sagikazarmark/dioxus-audio/actions/workflows/ci.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-audio/ci.yaml?style=flat-square&label=CI)](https://github.com/sagikazarmark/dioxus-audio/actions/workflows/ci.yaml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sagikazarmark/dioxus-audio/badge?style=flat-square)](https://securityscorecards.dev/viewer/?uri=github.com/sagikazarmark/dioxus-audio)
 [![crates.io](https://img.shields.io/crates/v/dioxus-audio?style=flat-square)](https://crates.io/crates/dioxus-audio)
 [![docs.rs](https://img.shields.io/docsrs/dioxus-audio?style=flat-square)](https://docs.rs/dioxus-audio)
+[![Rust version](https://img.shields.io/crates/msrv/dioxus-audio?style=flat-square)](https://crates.io/crates/dioxus-audio)
 
-**Audio recording, playback, analysis, and UI components for Dioxus**
+**Record, play, and visualize audio in Dioxus web apps.**
 
-Try the [interactive demo](https://audio-demo.dioxus.cc/) or [run it locally](demo/README.md).
+Build a voice recorder or podcast player with ready-made controls, or use the
+same reactive hooks to design your own interface. Capture and playback use
+browser APIs. Microphone access requires a secure context and user permission.
+
+[Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/src/examples/) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
 
 ## Features
 
-- **Recording:** microphone permissions, capture lifecycle, ordered Recording
-  Chunks, elapsed time, peaks, and live analysis.
-- **Playback:** Audio Data and ordered URL-addressable Playback Source alternatives,
-  eager or on-play loading, playback lifecycle, stop/reset, whole-source repeat,
-  network and readiness observations, buffered and seekable ranges, seeking,
-  skipping, playback rate, and opt-in pre-gain Analysis with effective graph gain.
-- **Audio input devices:** enumeration, selection, permission requests, and device-change handling.
-- **Analysis:** bounded reactive snapshots, interpretable waveform and spectrum
-  data, RMS levels, peak reduction, and PCM range trimming.
-- **Decoding:** complete Audio Data to immutable channel-preserving planar samples
-  with an explicit Rust-copy memory ceiling.
-- **Dioxus components:** player and recorder controls, scrubber, input
-  selector, microphone status, waveform views, spectrum, and level meter.
-- **Scoped styles:** authored CSS with a `dioxus-audio` namespace and stable
-  package variables, without a Tailwind or daisyUI build dependency.
+- 🎙️ **Recording** — Choose a microphone or supply a media stream, pause capture, and receive ordered chunks alongside the finished recording.
+- 🎧 **Playback** — Play in-memory audio or try URLs in order, change speed, and loop a track or a selection.
+- 📊 **Live analysis** — Display a waveform, spectrum, or RMS level from a recorder or player, even when playback is muted.
+- 🔎 **Waveform navigation** — Pan, zoom, follow playback, and edit a selection with a pointer or keyboard.
+- 🎼 **Sample processing** — Decode complete files into separate channels, reduce peaks, and trim sample ranges.
+- 🎨 **Composable controls** — Combine native controls and status announcements with scoped CSS, with or without daisyUI.
 
-## Quick Start
+## Quick start
 
 ```toml
 [dependencies]
 dioxus-audio = "0.2"
 ```
+
+## Examples
+
+Try the [interactive demo](https://audio-demo.dioxus.cc/), [run it locally](demo/README.md),
+or follow the [recorder example](demo/src/examples/recorder.rs) from microphone
+selection to playback of the finished recording.
 
 ## Styles
 
@@ -220,7 +222,7 @@ chunks and completed output, and is reported through `recorder.outcome()`.
 Recordings; configuration rejected before `start()` is accepted has no Recording
 outcome.
 
-## Live Analysis
+## Live analysis
 
 Use `use_live_analysis` with an optional `AudioAnalyser` from any supported
 source. Recorder supplies one through `recorder.analyser()` while a Recording is
@@ -272,7 +274,7 @@ perceived loudness, sound pressure level, or Playback audibility.
 scheduling behavior while collecting only the values each presentation needs.
 Their changing Analysis values are not live-region announcements.
 
-## Decoded Audio
+## Decoded audio
 
 Use `decode_audio_data` to consume complete `AudioData` and copy the browser's
 decoded channels into one immutable flat-planar Rust allocation:
@@ -567,7 +569,7 @@ position, range snapshots, selection drafts, or audibility changes. Bounded
 messages can be localized independently with
 `BoundedPlaybackAnnouncementLabels`.
 
-## Waveform Data
+## Waveform data
 
 `WaveformData` is an immutable, cheap-to-clone snapshot for duration-aware
 Waveforms. A snapshot has one amplitude mode, one channel count, and one or more
@@ -674,7 +676,7 @@ Use `from_magnitudes` for normalized values in `0.0..=1.0` and
 `from_peaks` creates one evenly spaced mono Magnitude resolution; this conversion
 necessarily loses Peaks cadence, channel structure, and sign information.
 
-## Platform Support
+## Platform support
 
 Browser recording, playback, and device hooks require the
 `wasm32-unknown-unknown` browser target with the relevant Web APIs. On other
@@ -687,33 +689,18 @@ For hydration-safe fullstack rendering, unsupported server targets use the
 same neutral first-render states as the browser and transition to unsupported
 inside the first client effect. Commands still return unsupported errors.
 
-## Domain Language
+## Domain language
 
 The public audio terms used by this project are defined in
 [`CONTEXT.md`](CONTEXT.md). The glossary describes the domain contract without
 documenting private module or backend layout.
 
-## Development
-
-Run `devenv shell -- just ci` to run the [CI checks](.github/workflows/ci.yaml)
-locally, including the release build and browser tests for the demo. In the
-shell, `just` and `just demo` list the individual recipes.
-
-The [Deploy workflow](.github/workflows/deploy.yaml) publishes the demo on
-pushes to `main` and posts a preview link on same-repository pull requests
-opened by people.
-
-To release from `main`, run the [Release workflow](.github/workflows/release.yaml)
-with an exact version or a patch, minor, or major bump. It checks the package,
-commits the version and both lockfiles, publishes to crates.io using trusted
-publishing, and creates the `v{version}` GitHub release.
-
 ## License
 
 Licensed under either of
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
-- MIT license ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or <https://www.apache.org/licenses/LICENSE-2.0>)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or <https://opensource.org/licenses/MIT>)
 
 at your option.
 

@@ -6,7 +6,7 @@ A docs-by-example gallery for `dioxus-audio`.
 
 From the repository root, start the Dioxus dev server and CSS watcher together:
 
-```sh
+```bash
 devenv up demo:serve
 ```
 
@@ -24,7 +24,7 @@ Tailwind and daisyUI.
 Run these commands from the repository root in `devenv shell`, or omit `demo`
 when working in this directory:
 
-```sh
+```bash
 just demo test                           # build, package and run the Chromium suite
 just demo build                          # package the site for Cloudflare
 just demo e2e recorder.spec.ts           # rerun one test file against the build

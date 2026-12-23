@@ -12,7 +12,7 @@ Build a voice recorder or podcast player with ready-made controls, or use the
 same reactive hooks to design your own interface. Capture and playback use
 browser APIs. Microphone access requires a secure context and user permission.
 
-[Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/README.md#examples) · [Documentation](docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
+[Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/README.md#examples) · [Documentation](docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.3.0/dioxus_audio/)
 
 [![Audio waveforms showing mono peaks, a stereo envelope, a compact preview, and a selected time range](docs/images/preview.png)](https://audio-demo.dioxus.cc/waveforms)
 
@@ -38,7 +38,7 @@ rustup target add wasm32-unknown-unknown
 cargo new --bin voice-notes
 cd voice-notes
 cargo add dioxus@0.7 --features web
-cargo add dioxus-audio@0.2.1
+cargo add dioxus-audio@0.3
 ```
 
 Replace `src/main.rs` with this recorder:
@@ -122,9 +122,7 @@ prompts, device labels, available MIME types, and background capture.
 
 ## Compatibility
 
-This checkout and quick start target `dioxus-audio` 0.2.1 and Dioxus 0.7.
-The badges track the latest release. For the newer 0.3 series, see the
-[0.3.0 API reference](https://docs.rs/dioxus-audio/0.3.0/dioxus_audio/).
+This checkout and quick start target `dioxus-audio` 0.3 and Dioxus 0.7.
 
 ## Styles
 

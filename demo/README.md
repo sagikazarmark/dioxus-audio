@@ -5,7 +5,7 @@
 Recording needs microphone permission. To explore without a microphone,
 start with the [waveform range selector](https://audio-demo.dioxus.cc/waveforms).
 
-[Live demo](https://audio-demo.dioxus.cc/) · [Project](../README.md) · [Documentation](../docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
+[Live demo](https://audio-demo.dioxus.cc/) · [Project](../README.md) · [Documentation](../docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.3.0/dioxus_audio/)
 
 [![Mono and stereo waveforms, a compact preview and a selected time range](../docs/images/preview.png)](https://audio-demo.dioxus.cc/waveforms)
 

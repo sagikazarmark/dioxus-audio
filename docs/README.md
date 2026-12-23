@@ -18,5 +18,5 @@ your browser. Try the [live demo](https://audio-demo.dioxus.cc/) or
 
 See [platform support](../README.md#platform-support) for browser requirements,
 the [glossary](../CONTEXT.md) for domain terms, and the
-[0.2.1 API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/) for
+[0.3.0 API reference](https://docs.rs/dioxus-audio/0.3.0/dioxus_audio/) for
 types and signatures.

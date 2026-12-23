@@ -1,17 +1,14 @@
 {
   "name": "demo",
+  "type": "module",
   "private": true,
-  "scripts": {
-    "build": "tailwindcss -i src/style.css -o build/style.css --minify",
-    "watch": "tailwindcss -i src/style.css -o build/style.css --watch",
-    "test": "playwright test --config playwright.config.ts"
-  },
   "devDependencies": {
     "@playwright/test": "^1.61",
     "@tailwindcss/cli": "^4.3",
-    "@types/node": "^26.1",
+    "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
     "daisyui": "^5.6",
     "tailwindcss": "^4.3",
-    "wrangler": "^4"
+    "wrangler": "^4.175.0"
   }
 }

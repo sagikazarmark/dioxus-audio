@@ -1,6 +1,5 @@
 use std::future::Future;
-use std::sync::Arc;
-use std::task::{Context, Poll, Wake, Waker};
+use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 use dioxus_audio::AudioData;
@@ -123,14 +122,7 @@ fn complete_file_decode_reports_an_unsupported_target_portably() {
 }
 
 fn poll_once<F: Future>(future: F) -> Poll<F::Output> {
-    struct NoopWake;
-
-    impl Wake for NoopWake {
-        fn wake(self: Arc<Self>) {}
-    }
-
-    let waker = Waker::from(Arc::new(NoopWake));
-    let mut context = Context::from_waker(&waker);
+    let mut context = Context::from_waker(Waker::noop());
     let mut future = Box::pin(future);
     future.as_mut().poll(&mut context)
 }

@@ -6,9 +6,13 @@ edition = "2024"
 rust-version = "1.92"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/sagikazarmark/dioxus-audio"
-homepage = "https://github.com/sagikazarmark/dioxus-audio"
 keywords = ["dioxus", "audio", "microphone", "waveform"]
 categories = ["multimedia::audio", "gui", "wasm"]
+
+[package.metadata.release]
+allow-branch = ["main"]
+pre-release-commit-message = "chore: release v{{version}}"
+tag-name = "v{{version}}"
 
 [dependencies]
 dioxus = { version = "0.7", default-features = false, features = ["lib"] }

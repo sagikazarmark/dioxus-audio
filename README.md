@@ -12,7 +12,7 @@ Build a voice recorder or podcast player with ready-made controls, or use the
 same reactive hooks to design your own interface. Capture and playback use
 browser APIs. Microphone access requires a secure context and user permission.
 
-[Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/src/examples/) · [Documentation](docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
+[Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/README.md#examples) · [Documentation](docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
 
 [![Audio waveforms showing mono peaks, a stereo envelope, a compact preview, and a selected time range](docs/images/preview.png)](https://audio-demo.dioxus.cc/waveforms)
 
@@ -89,7 +89,7 @@ or clear it to record again.
 
 ## Examples
 
-Try the [interactive demo](https://audio-demo.dioxus.cc/), [run it locally](demo/README.md),
+Try the [interactive demo](https://audio-demo.dioxus.cc/), [run it locally](demo/README.md#run-locally),
 or follow the [recorder example](demo/src/examples/recorder.rs) from microphone
 selection to playback of the finished recording.
 

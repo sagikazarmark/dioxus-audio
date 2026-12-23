@@ -2,7 +2,7 @@
 
 Start with the [quick start](../README.md#quick-start) to record a clip in
 your browser. Try the [live demo](https://audio-demo.dioxus.cc/) or
-[run the gallery locally](../demo/README.md) to compare the controls.
+[run the gallery locally](../demo/README.md#run-locally) to compare the controls.
 
 | Task | Guide | Example source |
 |---|---|---|

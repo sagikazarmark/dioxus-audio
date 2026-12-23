@@ -1,11 +1,13 @@
 # dioxus-audio
 
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-audio/dagger.yaml?style=flat-square)](https://github.com/sagikazarmark/dioxus-audio/actions/workflows/dagger.yaml)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/sagikazarmark/dioxus-audio/ci.yaml?style=flat-square)](https://github.com/sagikazarmark/dioxus-audio/actions/workflows/ci.yaml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/sagikazarmark/dioxus-audio/badge?style=flat-square)](https://securityscorecards.dev/viewer/?uri=github.com/sagikazarmark/dioxus-audio)
 [![crates.io](https://img.shields.io/crates/v/dioxus-audio?style=flat-square)](https://crates.io/crates/dioxus-audio)
 [![docs.rs](https://img.shields.io/docsrs/dioxus-audio?style=flat-square)](https://docs.rs/dioxus-audio)
 
 **Audio recording, playback, analysis, and UI components for Dioxus**
+
+Try the [interactive demo](https://audio-demo.dioxus.cc/) or [run it locally](demo/README.md).
 
 ## Features
 
@@ -29,7 +31,7 @@
 
 ```toml
 [dependencies]
-dioxus-audio = { version = "0.x" }
+dioxus-audio = "0.2"
 ```
 
 ## Styles
@@ -690,6 +692,21 @@ inside the first client effect. Commands still return unsupported errors.
 The public audio terms used by this project are defined in
 [`CONTEXT.md`](CONTEXT.md). The glossary describes the domain contract without
 documenting private module or backend layout.
+
+## Development
+
+Run `devenv shell -- just ci` to run the [CI checks](.github/workflows/ci.yaml)
+locally, including the release build and browser tests for the demo. In the
+shell, `just` and `just demo` list the individual recipes.
+
+The [Deploy workflow](.github/workflows/deploy.yaml) publishes the demo on
+pushes to `main` and posts a preview link on same-repository pull requests
+opened by people.
+
+To release from `main`, run the [Release workflow](.github/workflows/release.yaml)
+with an exact version or a patch, minor, or major bump. It checks the package,
+commits the version and both lockfiles, publishes to crates.io using trusted
+publishing, and creates the `v{version}` GitHub release.
 
 ## License
 

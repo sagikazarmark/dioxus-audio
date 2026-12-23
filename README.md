@@ -25,16 +25,89 @@ browser APIs. Microphone access requires a secure context and user permission.
 
 ## Quick start
 
-```toml
-[dependencies]
-dioxus-audio = "0.2"
+Use Rust 1.92 or newer, the Dioxus 0.7 CLI (`dx`), and a browser with
+`getUserMedia`, `MediaRecorder`, and Web Audio support. Serve the app over
+HTTPS or on a loopback address such as `localhost` or `127.0.0.1`.
+
+Create a web app:
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo new --bin voice-notes
+cd voice-notes
+cargo add dioxus@0.7 --features web
+cargo add dioxus-audio@0.2.1
 ```
+
+Replace `src/main.rs` with this recorder:
+
+```rust
+use dioxus::prelude::*;
+use dioxus_audio::components::{
+    AudioInputSelector, AudioStyles, LiveWaveform, RecorderClearButton, RecorderControls,
+};
+use dioxus_audio::devices::use_audio_input_devices;
+use dioxus_audio::recorder::{RecorderOptions, RecorderStatus, use_audio_recorder};
+
+fn main() {
+    dioxus::launch(App);
+}
+
+#[component]
+fn App() -> Element {
+    let devices = use_audio_input_devices();
+    let recorder = use_audio_recorder(RecorderOptions::default(), devices.selected().into());
+
+    rsx! {
+        AudioStyles {}
+        AudioInputSelector { devices }
+        LiveWaveform { analyser: recorder.analyser() }
+        RecorderControls { recorder }
+        if let RecorderStatus::Failed(error) = recorder.status()() {
+            p { role: "alert", "{error}" }
+        }
+        if recorder.completed().read().is_some() {
+            p { "Recording complete" }
+            RecorderClearButton { recorder }
+        }
+    }
+}
+```
+
+Start the dev server:
+
+```bash
+dx serve --platform web
+```
+
+Open the local URL printed by `dx`. Press the microphone button, allow access,
+and speak to see the waveform move. Press stop to see **Recording complete**.
+The clip stays in memory. Clear it to record again.
 
 ## Examples
 
 Try the [interactive demo](https://audio-demo.dioxus.cc/), [run it locally](demo/README.md),
 or follow the [recorder example](demo/src/examples/recorder.rs) from microphone
 selection to playback of the finished recording.
+
+## Platform support
+
+| Platform | Support | Notes |
+|---|---|---|
+| Browser (`wasm32-unknown-unknown`) | Supported | The [Chromium tests](demo/e2e/) use a simulated microphone. Playback uses HTML media elements; analysis of live sources and decoding require Web Audio. |
+| Native and server rendering | Supported | Pure analysis and visual components work without browser APIs. [Rendering tests](tests/components.rs) cover the initial UI. |
+| Native audio I/O and decoding | Unsupported | Device discovery reports `DeviceListStatus::Unsupported`. Recording and playback report `AudioErrorKind::UnsupportedPlatform`; decoding returns `DecodeErrorKind::UnsupportedPlatform`. |
+
+For hydration, server and browser hooks start in the same neutral state.
+On unsupported targets the first client effect reports the limitation;
+commands still return errors. Browser and OS policies govern permission
+prompts, device labels, available MIME types, and background capture.
+
+## Compatibility
+
+This checkout and quick start target `dioxus-audio` 0.2.1 and Dioxus 0.7.
+The badges track the latest release. For the newer 0.3 series, see the
+[0.3.0 API reference](https://docs.rs/dioxus-audio/0.3.0/dioxus_audio/).
 
 ## Styles
 
@@ -675,19 +748,6 @@ Use `from_magnitudes` for normalized values in `0.0..=1.0` and
 `from_signed_envelopes` for ordered minimum/maximum pairs in `-1.0..=1.0`.
 `from_peaks` creates one evenly spaced mono Magnitude resolution; this conversion
 necessarily loses Peaks cadence, channel structure, and sign information.
-
-## Platform support
-
-Browser recording, playback, and device hooks require the
-`wasm32-unknown-unknown` browser target with the relevant Web APIs. On other
-targets, pure analysis and visual components remain available while controllers
-report `AudioErrorKind::UnsupportedPlatform`.
-Permission prompts, available MIME types, device labels, and background-tab
-capture behavior remain browser and operating-system policies.
-
-For hydration-safe fullstack rendering, unsupported server targets use the
-same neutral first-render states as the browser and transition to unsupported
-inside the first client effect. Commands still return unsupported errors.
 
 ## Domain language
 

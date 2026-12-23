@@ -7,6 +7,7 @@
 // Arborium 2.18.1 declares this C ABI symbol but drops its sysroot at the final link.
 // Related upstream tracker: https://github.com/bearcove/arborium/issues/125
 #[cfg(target_family = "wasm")]
+#[expect(unsafe_code, reason = "Provide Arborium's missing WASM stderr symbol")]
 #[unsafe(export_name = "stderr")]
 static ARBORIUM_STDERR: usize = 0;
 

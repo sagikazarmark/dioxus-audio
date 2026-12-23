@@ -24,6 +24,7 @@ test:
 [env("RUSTDOCFLAGS", "--deny warnings")]
 doc:
     cargo doc --workspace --all-features --no-deps --locked
+    cargo doc --workspace --all-features --no-deps --locked --target wasm32-unknown-unknown
 
 # Audit both Cargo lockfiles for vulnerable crates.
 audit:

@@ -4,7 +4,6 @@ use std::rc::{Rc, Weak};
 use std::time::Duration;
 
 use dioxus::core::{Runtime as DioxusRuntime, ScopeId};
-use dioxus::prelude::*;
 use js_sys::{Array, Reflect, Uint8Array};
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;

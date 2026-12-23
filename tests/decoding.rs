@@ -1,11 +1,6 @@
-use std::future::Future;
-use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
-use dioxus_audio::AudioData;
-use dioxus_audio::decoding::{
-    DecodeErrorKind, DecodeOptions, DecodedAudio, DecodedAudioError, decode_audio_data,
-};
+use dioxus_audio::decoding::{DecodeErrorKind, DecodeOptions, DecodedAudio, DecodedAudioError};
 
 #[test]
 fn decoded_audio_preserves_planar_channels_and_effective_metadata() {
@@ -107,11 +102,16 @@ fn decode_options_check_size_arithmetic_and_report_exact_limit_details() {
 #[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
 #[test]
 fn complete_file_decode_reports_an_unsupported_target_portably() {
+    use std::task::{Context, Poll, Waker};
+
+    use dioxus_audio::AudioData;
+    use dioxus_audio::decoding::decode_audio_data;
+
     let future = decode_audio_data(
         AudioData::new(vec![0, 1, 2, 3], "audio/example"),
         DecodeOptions::default(),
     );
-    let result = poll_once(future);
+    let result = std::pin::pin!(future).poll(&mut Context::from_waker(Waker::noop()));
 
     let Poll::Ready(Err(error)) = result else {
         panic!("unsupported-target decoding must resolve immediately");
@@ -119,10 +119,4 @@ fn complete_file_decode_reports_an_unsupported_target_portably() {
     assert_eq!(error.kind(), DecodeErrorKind::UnsupportedPlatform);
     assert_eq!(error.required_bytes(), None);
     assert_eq!(error.configured_bytes(), None);
-}
-
-fn poll_once<F: Future>(future: F) -> Poll<F::Output> {
-    let mut context = Context::from_waker(Waker::noop());
-    let mut future = Box::pin(future);
-    future.as_mut().poll(&mut context)
 }

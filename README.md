@@ -14,6 +14,8 @@ browser APIs. Microphone access requires a secure context and user permission.
 
 [Live demo](https://audio-demo.dioxus.cc/) · [Examples](demo/src/examples/) · [Documentation](docs/README.md) · [API reference](https://docs.rs/dioxus-audio/0.2.1/dioxus_audio/)
 
+[![Audio waveforms showing mono peaks, a stereo envelope, a compact preview, and a selected time range](docs/images/preview.png)](https://audio-demo.dioxus.cc/waveforms)
+
 ## Features
 
 - 🎙️ **Recording** — Choose a microphone or supply a media stream, pause capture, and receive ordered chunks alongside the finished recording.

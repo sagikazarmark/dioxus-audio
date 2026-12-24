@@ -50,11 +50,11 @@ jobs:
         uses: cf-contrib/cloudflare-sts@cc2136fe4db4051f40b44e25571e799fdcf5a056 # v0.23.2
         with:
           url: https://cloudflare-sts-api.mark-sagikazar.workers.dev
-          scopes: ${{ github.repository }}:ci.deploy
+          scopes: worker.deploy
 
       - name: Deploy
         id: deploy
-        uses: ./.github/actions/cf-deploy
+        uses: sagikazarmark/actions/cf-deploy@72bb8d3ea7f44439c59df8377bb82670295208a7 # v0.1.0
         with:
           working-directory: demo
           shell: devenv shell -- bash -e {0}
@@ -89,7 +89,7 @@ jobs:
 
       - name: Deploy preview
         id: preview
-        uses: ./.github/actions/cf-preview
+        uses: sagikazarmark/actions/cf-preview@72bb8d3ea7f44439c59df8377bb82670295208a7 # v0.1.0
         with:
           working-directory: demo
           shell: devenv shell -- bash -e {0}

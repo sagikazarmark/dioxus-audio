@@ -6,7 +6,10 @@ set ignore-comments
 mod demo
 
 # Run the CI jobs.
-ci: fmt clippy test doc audit deny demo::test
+ci: ci-lib demo::ci
+
+# Check the library.
+ci-lib: fmt clippy test doc audit deny
 
 # Check formatting.
 fmt:
@@ -26,10 +29,9 @@ doc:
     cargo doc --workspace --all-features --no-deps --locked
     cargo doc --workspace --all-features --no-deps --locked --target wasm32-unknown-unknown
 
-# Audit both Cargo lockfiles for vulnerable crates.
+# Audit Cargo.lock for vulnerable crates.
 audit:
     cargo audit
-    cargo audit --file demo/Cargo.lock --no-fetch
 
 # Check dependency advisories, bans, licenses and sources.
 deny:

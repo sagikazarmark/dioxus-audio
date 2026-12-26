@@ -3,11 +3,23 @@ set default-list
 set ignore-comments
 
 # Run the demo checks.
-ci: audit test
+ci: fmt audit deny clippy build e2e-production
+
+# Check formatting.
+fmt:
+    cargo fmt --all --check
 
 # Audit the demo lockfile.
 audit:
     cargo audit
+
+# Check the demo dependency policy.
+deny:
+    cargo deny --workspace --all-features --locked check
+
+# Lint the browser app.
+clippy: build-assets
+    cargo clippy --locked --target wasm32-unknown-unknown -- -D warnings
 
 [private]
 install:
@@ -30,17 +42,17 @@ serve *args:
     dx serve --platform web --interactive false --open false "$@"
 
 # Package the static site in .cloudflare/output/v1.
-build: bundle
+build: prepare-cloudflare
     npm exec -- cf build
+
+# Assets-only Workers need the bundle before deployment.
+prepare-cloudflare: bundle
 
 # Build the release site explicitly: Wrangler skips custom builds for assets-only Workers.
 bundle: build-assets
     rm -rf dist
     dx bundle --release --platform web --debug-symbols false --out-dir dist
     test -s dist/public/index.html
-
-# Build the release bundle and run the browser suite against it.
-test: build e2e
 
 # Run the end-to-end tests.
 [positional-arguments]
@@ -51,3 +63,9 @@ e2e *args:
 [positional-arguments]
 screenshots *args:
     npm exec -- playwright test --config playwright.screenshots.config.ts "$@"
+
+# Exercise the release bundle from `just demo build`.
+[positional-arguments]
+e2e-production *args:
+    test -s dist/public/index.html
+    DEMO_PRODUCTION=1 npm exec -- playwright test "$@"

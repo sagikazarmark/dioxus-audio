@@ -46,6 +46,8 @@ test("independent playback controls keep focus and configuration", async ({
     exact: true,
   });
   await expect(pause).toBeFocused();
+  // The button changes before the browser finishes loading the audio.
+  await expect(controls.getByRole("status")).toHaveText("Audio playing");
   await expect(
     page.getByRole("button", { name: "Play", exact: true }),
   ).toBeVisible();

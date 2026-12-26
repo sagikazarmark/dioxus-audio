@@ -10,6 +10,9 @@ function viewportProject(name: string, width: number, height: number) {
 }
 
 export default defineConfig({
+  forbidOnly: !!process.env.CI,
+  workers: 1,
+  globalSetup: demo.globalSetup,
   webServer: demo.webServer,
   testDir: "./e2e",
   testMatch: "screenshots.ts",

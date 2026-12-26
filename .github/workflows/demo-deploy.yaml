@@ -16,6 +16,7 @@ jobs:
   production:
     name: Production
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: github.event_name == 'push'
 
     environment:
@@ -41,9 +42,17 @@ jobs:
         name: Set up devenv
         uses: sagikazarmark/setup-devenv@e37feb35a23781b60257c52d6ecdffb1dfbd3247 # v0.5.0
 
-      - &bundle
-        name: Build the demo
-        run: just demo bundle
+      - &rust-cache
+        name: Set up Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: demo
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+          cmd-format: devenv shell -- {0}
+
+      - &prepare-cloudflare
+        name: Prepare Cloudflare deployment
+        run: just demo prepare-cloudflare
 
       - &auth-cf
         name: Authenticate to Cloudflare
@@ -63,10 +72,12 @@ jobs:
   preview:
     name: Preview
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.type != 'Bot'
+      github.event.pull_request.user.type != 'Bot' &&
+      !endsWith(github.actor, '[bot]')
 
     environment:
       name: demo-preview
@@ -84,7 +95,8 @@ jobs:
     steps:
       - *checkout
       - *setup-devenv
-      - *bundle
+      - *rust-cache
+      - *prepare-cloudflare
       - *auth-cf
 
       - name: Deploy preview

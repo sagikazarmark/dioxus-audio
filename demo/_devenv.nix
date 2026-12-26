@@ -5,6 +5,8 @@ let
 in
 {
   env = {
+    PLAYWRIGHT_BASE_URL = "http://127.0.0.1:${toString config.processes."demo:serve".ports.http.value}";
+
     CF_SEND_TELEMETRY = "false";
     WRANGLER_SEND_METRICS = "false";
   };

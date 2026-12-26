@@ -1,19 +1,24 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const production = process.env.DEMO_PRODUCTION === "1";
 const port = process.env.PLAYWRIGHT_PORT ?? "18188";
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
+const baseURL = production
+  ? `http://127.0.0.1:${port}`
+  : process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:8080";
 
 export default defineConfig({
-  webServer: process.env.PLAYWRIGHT_BASE_URL
-    ? undefined
-    : {
+  globalSetup: production ? undefined : "./e2e/readiness.ts",
+  webServer: production
+    ? {
         command: "caddy run --config playwright.Caddyfile --adapter caddyfile",
         env: { PLAYWRIGHT_PORT: port },
         url: baseURL,
-      },
+      }
+    : undefined,
   testDir: "./e2e",
   outputDir: "./build/playwright/test-results",
   fullyParallel: false,
+  forbidOnly: !!process.env.CI,
   retries: 0,
   workers: 1,
   reporter: [

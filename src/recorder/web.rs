@@ -17,6 +17,12 @@ use crate::analysis::{AudioAnalyser, AudioAnalyserControl, peak_amplitude};
 use crate::devices::web::{audio_error_from_js, media_devices, stop_stream};
 use crate::{AudioData, AudioErrorKind, RecordingChunk};
 
+// Calling a static web-sys binding throws a ReferenceError if the browser
+// doesn't expose the MediaRecorder constructor.
+pub(super) fn media_recorder_available() -> bool {
+    Reflect::get(&js_sys::global(), &"MediaRecorder".into()).is_ok_and(|ctor| ctor.is_function())
+}
+
 enum RecordingSourceRequest {
     Acquire(Option<AudioInputId>),
     Supplied(RecordingSource),
@@ -735,6 +741,12 @@ async fn start_recording(
     dioxus_runtime: Rc<DioxusRuntime>,
     dioxus_scope: ScopeId,
 ) -> Result<(), AudioError> {
+    if !media_recorder_available() {
+        return Err(AudioError::new(
+            AudioErrorKind::UnsupportedPlatform,
+            "this browser does not support MediaRecorder",
+        ));
+    }
     let mut pending = match input {
         AcceptedRecordingInput::Acquire(input_device) => PendingCapture::new(
             prepare_acquired_source(input_device.as_ref(), &options.constraints).await?,

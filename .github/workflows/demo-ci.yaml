@@ -83,7 +83,8 @@ jobs:
   e2e:
     name: E2E (${{ matrix.browser }})
     needs: build
-    runs-on: ubuntu-latest
+    # Linux WebKit lacks MediaRecorder and times out on the device and waveform demos.
+    runs-on: ${{ matrix.browser == 'webkit' && 'macos-latest' || 'ubuntu-latest' }}
     timeout-minutes: 90
     strategy:
       fail-fast: false

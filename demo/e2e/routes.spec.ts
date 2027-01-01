@@ -112,6 +112,22 @@ for (const route of documentedRoutes) {
   });
 }
 
+test("the recorder reports unsupported capture without MediaRecorder", async ({
+  openRoute,
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(globalThis, "MediaRecorder", { value: undefined });
+  });
+  await openRoute("/recorder", "Capture, inspect, and replay");
+  const demo = page.getByRole("region", { name: "Example demo" });
+  await expect(
+    demo.getByText("Opus WebM MIME probe: unsupported", { exact: true }),
+  ).toBeVisible();
+  await demo.getByRole("button", { name: "Start recording" }).click();
+  await expect(demo).toContainText("UnsupportedPlatform");
+});
+
 test("static SPA fallback serves unknown routes and assets", async ({
   openRoute,
   page,

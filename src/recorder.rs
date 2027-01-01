@@ -738,7 +738,7 @@ impl AudioRecorder {
 pub fn is_recorder_mime_type_supported(mime_type: &str) -> bool {
     #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
     {
-        web_sys::MediaRecorder::is_type_supported(mime_type)
+        web::media_recorder_available() && web_sys::MediaRecorder::is_type_supported(mime_type)
     }
 
     #[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]

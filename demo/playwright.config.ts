@@ -1,5 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const browser = process.env.E2E_BROWSER ?? "chromium";
+if (browser !== "chromium" && browser !== "firefox" && browser !== "webkit") {
+  throw new Error(`Unknown E2E_BROWSER: ${browser}`);
+}
+const device = { chromium: "Desktop Chrome", firefox: "Desktop Firefox", webkit: "Desktop Safari" }[browser];
+const egl = process.env.WEBKIT_EGL_VENDOR;
+if (browser === "webkit" && egl) {
+  process.env.__EGL_VENDOR_LIBRARY_FILENAMES = egl;
+  process.env.LIBGL_ALWAYS_SOFTWARE = "1";
+}
+
 const production = process.env.DEMO_PRODUCTION === "1";
 const port = process.env.PLAYWRIGHT_PORT ?? "18188";
 const baseURL = production
@@ -30,20 +41,22 @@ export default defineConfig({
     timeout: 30_000,
   },
   use: {
-    ...devices["Desktop Chrome"],
-    channel: "chromium",
+    ...devices[device],
+    browserName: browser,
+    channel: browser === "chromium" ? "chromium" : undefined,
     baseURL,
-    permissions: ["microphone"],
+    permissions: browser === "chromium" ? ["microphone"] : undefined,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
-    launchOptions: {
+    launchOptions: browser === "chromium" ? {
       args: [
         "--use-fake-device-for-media-stream",
         "--use-fake-ui-for-media-stream",
         "--autoplay-policy=no-user-gesture-required",
       ],
-    },
+    } : undefined,
   },
-  projects: [{ name: "chromium" }],
+  // Fake media capture and autoplay flags are specific to Chromium.
+  projects: [{ name: browser, testMatch: browser === "chromium" ? /.*\.spec\.ts/ : /routes\.spec\.ts/ }],
 });

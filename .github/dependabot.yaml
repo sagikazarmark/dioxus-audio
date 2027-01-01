@@ -2,7 +2,7 @@ version: 2
 
 updates:
   - package-ecosystem: cargo
-    directory: /
+    directories: ["/", "/demo"]
     schedule:
       interval: daily
     groups:
@@ -21,6 +21,7 @@ updates:
       - dependency-name: "@playwright/test"
         update-types: ["version-update:semver-minor", "version-update:semver-major"]
     groups:
+      cloudflare: {patterns: ["cf", "wrangler"]}
       playwright: {patterns: ["playwright", "playwright-*", "@playwright/*", "@axe-core/playwright"]}
       npm: {patterns: ["*"]}
 

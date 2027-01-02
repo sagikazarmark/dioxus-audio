@@ -146,5 +146,6 @@ test("static SPA fallback serves unknown routes and assets", async ({
     };
   });
   expect(missingAsset.status).toBe(200);
+  expect(missingAsset.body).toContain("<title>dioxus-audio demo</title>");
   expect(missingAsset.body).toContain('id="main"');
 });

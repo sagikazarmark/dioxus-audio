@@ -133,6 +133,7 @@ test("static SPA fallback serves unknown routes and assets", async ({
   page,
 }) => {
   await openRoute("/not-a-documented-route", "Page not found");
+  await expect(page).toHaveTitle("Page not found | dioxus-audio");
   await expect(
     page.getByText("The demo has no page at /not-a-documented-route."),
   ).toBeVisible();
@@ -145,5 +146,5 @@ test("static SPA fallback serves unknown routes and assets", async ({
     };
   });
   expect(missingAsset.status).toBe(200);
-  expect(missingAsset.body).toContain("<title>dioxus-audio demo</title>");
+  expect(missingAsset.body).toContain('id="main"');
 });

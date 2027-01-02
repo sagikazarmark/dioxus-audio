@@ -1,12 +1,15 @@
 //! Router and shared application shell.
 
 use dioxus::prelude::*;
-use dioxus_audio::components::AudioStyles;
 
 use crate::components::{DemoFooter, DemoHeader, Sidebar, SidebarNavLink, SidebarNavSection};
 pub use routes::Route;
 
-const STYLE: Asset = asset!("/build/style.css");
+#[used]
+static STYLE: Asset = asset!(
+    "/build/style.css",
+    AssetOptions::css().with_static_head(true)
+);
 
 #[allow(
     unreachable_code,
@@ -62,8 +65,6 @@ mod routes {
 #[component]
 pub fn App() -> Element {
     rsx! {
-        document::Stylesheet { href: STYLE }
-        AudioStyles {}
         Router::<Route> {}
     }
 }

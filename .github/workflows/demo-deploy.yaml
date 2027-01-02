@@ -47,8 +47,14 @@ jobs:
           name: demo
           path: demo/dist
 
-      - name: Install locked deployment tools
-        run: npm ci --prefix demo --ignore-scripts
+      # cf treats a source index.html beside the configs as a ready-to-ship site.
+      - name: Stage Cloudflare configuration and locked tools outside the demo
+        run: |
+          test -s demo/dist/public/index.html
+          mkdir .deploy
+          mv demo/dist .deploy/
+          cp demo/cloudflare.config.ts demo/wrangler.config.ts demo/package.json demo/package-lock.json .deploy/
+          npm ci --prefix .deploy --ignore-scripts
 
       - name: Reject stale production reruns
         if: inputs.target == 'production'
@@ -68,7 +74,7 @@ jobs:
         id: preview
         uses: sagikazarmark/actions/cf-preview@6d191e1739d38281bacf368eb8ebae1664681b22 # v0.2.0
         with:
-          working-directory: demo
+          working-directory: .deploy
           shell: devenv shell -- bash -eo pipefail {0}
           comment: true
 
@@ -77,6 +83,6 @@ jobs:
         id: production
         uses: sagikazarmark/actions/cf-deploy@6d191e1739d38281bacf368eb8ebae1664681b22 # v0.2.0
         with:
-          working-directory: demo
+          working-directory: .deploy
           shell: devenv shell -- bash -eo pipefail {0}
           message: ${{ github.sha }}

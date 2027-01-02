@@ -16,6 +16,7 @@ let
         ./package-lock.json
         ./package.json
         ./snippets
+        ./index.html
         ./src
         ../src
       ];

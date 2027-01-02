@@ -1,8 +1,10 @@
 @import "tailwindcss" source(none);
+@import "../../assets/dioxus-audio.css";
 @import "./examples/styles/studio.css";
 @import "./examples/styles/scoped.css";
 
 @source "./**/*.rs";
+@source "../index.html";
 
 @plugin "daisyui" {
   themes: light --default, dark --prefersdark;
@@ -45,3 +47,5 @@
     --dxc-dark-on: initial;
   }
 }
+
+#main:not(:empty) + #splash { display: none; }
